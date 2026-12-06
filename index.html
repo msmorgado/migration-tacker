@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a2a">
+<title>Migration Roadmap | 6-Month Tracker</title>
+<style>
+:root{--ink:#183333;--muted:#687c79;--teal:#0f766e;--teal2:#dff3ef;--paper:#f5f8f6;--line:#e1eae6;--white:#fff;--gold:#b7791f;--shadow:0 12px 32px rgba(20,55,48,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}.shell{max-width:1100px;margin:auto;padding:32px 22px 60px}
+.hero{background:linear-gradient(120deg,#102a2a,#175b55);color:white;border-radius:24px;padding:32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff24;border-radius:50%;right:-70px;top:-100px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b6e5dc;font-weight:750}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0 12px;letter-spacing:-.04em}.hero p{max-width:650px;color:#d3e8e3;margin:0}
+.hero-row{display:flex;gap:22px;align-items:end;justify-content:space-between;position:relative;z-index:1;flex-wrap:wrap}
+.progress-wrap{min-width:210px}.progress-label{display:flex;justify-content:space-between;font-size:12px;color:#d3e8e3;margin-bottom:8px}.bar{height:9px;background:#ffffff2b;border-radius:99px;overflow:hidden}.bar>span{display:block;height:100%;background:#8be0c9;width:0;transition:width .2s}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}
+.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:11px;font-weight:650;cursor:pointer}.btn:hover{border-color:#9bbeb5}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn.danger{color:#9b3b32}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 28px}.stat,.panel,.month{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px 19px}.stat small{display:block;color:var(--muted);font-weight:650}.stat strong{display:block;font-size:27px;letter-spacing:-.04em;margin-top:2px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:30px 0 13px}.section-head h2{margin:0;font-size:21px;letter-spacing:-.03em}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.months{display:grid;gap:13px}.month{overflow:hidden}.month-top{padding:18px 20px;display:flex;justify-content:space-between;gap:15px;align-items:center;cursor:pointer}.month-top h3{margin:0;font-size:17px}.month-top p{margin:3px 0 0;color:var(--muted);font-size:13px}.month-count{font-size:12px;color:var(--teal);font-weight:750;white-space:nowrap}.month-body{padding:0 20px 17px;border-top:1px solid var(--line)}.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #edf2ef}.task:last-child{border-bottom:0}.task input{appearance:none;width:19px;height:19px;flex:0 0 19px;border:1.5px solid #a9beb7;border-radius:6px;margin:2px 0 0;cursor:pointer;position:relative}.task input:checked{background:var(--teal);border-color:var(--teal)}.task input:checked:after{content:"✓";position:absolute;color:white;font-size:14px;font-weight:800;left:3px;top:-1px}.task label{cursor:pointer;flex:1}.task.done label{color:#83938e;text-decoration:line-through}.empty{padding:30px;text-align:center;color:var(--muted)}
+.note{margin-top:22px;background:#fffaf0;border:1px solid #f1e4c7;border-radius:14px;padding:15px 17px;color:#72551f;font-size:13px}
+footer{color:var(--muted);font-size:12px;margin-top:25px;text-align:center}
+@media(max-width:620px){.shell{padding:18px 13px 40px}.hero{padding:24px 20px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.month-top{padding:16px}.month-body{padding:0 16px 12px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div class="eyebrow">Personal migration workspace · 2026–2027</div>
+    <div class="hero-row">
+      <div>
+        <h1>Your six-month<br>migration roadmap.</h1>
+        <p>A practical checklist for preparing your New Zealand teacher-registration pathway while keeping Australian options open.</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Overall progress</span><strong id="progressText">0%</strong></div>
+        <div class="bar"><span id="progressBar"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn primary" id="exportBtn">Export my progress</button>
+    <button class="btn" id="importBtn">Import backup</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <button class="btn" id="printBtn">Print checklist</button>
+    <button class="btn danger" id="resetBtn">Reset progress</button>
+  </div>
+
+  <section class="stats" aria-label="Progress summary">
+    <div class="stat"><small>Tasks completed</small><strong id="completedCount">0</strong></div>
+    <div class="stat"><small>Tasks remaining</small><strong id="remainingCount">0</strong></div>
+    <div class="stat"><small>Milestones</small><strong>6 months</strong></div>
+  </section>
+
+  <div class="section-head">
+    <div><h2>Action checklist</h2><p>Check off tasks as you complete them. Your progress saves automatically in this browser.</p></div>
+  </div>
+  <section class="months" id="months"></section>
+
+  <aside class="note"><strong>Important:</strong> This tracker is an organizational tool, not an eligibility decision or immigration advice. Confirm current fees, registration rules, visa criteria and processing times with NZQA, the Teaching Council, AITSL and the relevant immigration authorities before paying or making employment decisions.</aside>
+  <footer>Saved locally on this device and browser · No account or server required</footer>
+</main>
+<script>
+const STORAGE_KEY = "migration-roadmap-progress-v1";
+const months = [
+ {month:"December 2026",title:"Document collection",tasks:[
+ "Request official practicum certification from your university.",
+ "Obtain your BSEd diploma and official transcript.",
+ "Obtain PRC Certificate of Good Standing or professional standing evidence.",
+ "Collect employment certificates and teaching references.",
+ "Check IELTS Test Report Form validity and keep a digital copy."
+ ]},
+ {month:"January 2027",title:"Qualification preparation",tasks:[
+ "Prepare the NZQA Teaching IQA application.",
+ "Organize course descriptions and practicum evidence.",
+ "Prepare the AITSL secondary teacher qualification checklist.",
+ "Confirm whether practicum covered students aged 13–18 in a secondary school."
+ ]},
+ {month:"February 2027",title:"First application",tasks:[
+ "Submit the NZQA Teaching IQA application when documents are complete.",
+ "Set aside/pay the applicable NZQA fee after confirming the current amount.",
+ "Create a Teaching Council account and review overseas-teacher requirements.",
+ "Prepare overseas police clearance and identity documents.",
+ "Begin researching accredited New Zealand employers."
+ ]},
+ {month:"March 2027",title:"Parallel preparation",tasks:[
+ "Monitor NZQA assessment and respond to document requests.",
+ "Prepare the Teaching Council registration application.",
+ "Prepare an international teaching CV and cover letter.",
+ "Practice IELTS Listening and Speaking for a possible Australian pathway.",
+ "Research Australian visa requirements and whether AITSL assessment is needed."
+ ]},
+ {month:"April 2027",title:"Registration and employment",tasks:[
+ "Review the NZQA outcome if available.",
+ "Submit the Teaching Council registration application if eligible.",
+ "Apply for New Zealand Physics and secondary science teaching vacancies.",
+ "Check Straight to Residence requirements and eligible job criteria.",
+ "Evaluate whether an AITSL skills assessment is necessary for the chosen visa."
+ ]},
+ {month:"May–June 2027",title:"Migration decision",tasks:[
+ "Follow up the Teaching Council registration application.",
+ "Continue New Zealand teaching job applications and employer checks.",
+ "Evaluate eligible job offers and work/residence pathways.",
+ "Calculate visa application, travel and relocation funds.",
+ "Decide whether to proceed with New Zealand or direct Australian migration."
+ ]}
+];
+
+let state = loadState();
+function loadState(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch(e){return {};}}
+function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
+function render(){
+ const root=document.getElementById("months"); root.innerHTML="";
+ let total=0,done=0;
+ months.forEach((m,mi)=>{
+   const card=document.createElement("article");card.className="month";
+   const top=document.createElement("div");top.className="month-top";
+   const left=document.createElement("div");
+   const h=document.createElement("h3");h.textContent=m.month;
+   const p=document.createElement("p");p.textContent=m.title;
+   left.append(h,p);
+   const count=document.createElement("span");count.className="month-count";
+   const body=document.createElement("div");body.className="month-body";
+   let monthDone=0;
+   m.tasks.forEach((task,ti)=>{
+     total++;const key=`${mi}-${ti}`,checked=!!state[key];if(checked){done++;monthDone++;}
+     const row=document.createElement("div");row.className="task"+(checked?" done":"");
+     const input=document.createElement("input");input.type="checkbox";input.id="task-"+key;input.checked=checked;
+     input.addEventListener("change",()=>{state[key]=input.checked;saveState();render();});
+     const label=document.createElement("label");label.htmlFor=input.id;label.textContent=task;
+     row.append(input,label);body.append(row);
+   });
+   count.textContent=`${monthDone}/${m.tasks.length} complete`;
+   top.append(left,count);top.addEventListener("click",()=>{body.hidden=!body.hidden;});
+   card.append(top,body);root.append(card);
+ });
+ const pct=total?Math.round(done/total*100):0;
+ document.getElementById("progressText").textContent=pct+"%";
+ document.getElementById("progressBar").style.width=pct+"%";
+ document.getElementById("completedCount").textContent=done;
+ document.getElementById("remainingCount").textContent=total-done;
+}
+document.getElementById("exportBtn").addEventListener("click",()=>{
+ const backup={app:"Migration Roadmap Tracker",version:1,exportedAt:new Date().toISOString(),progress:state};
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="migration-roadmap-progress-backup.json";a.click();URL.revokeObjectURL(url);
+});
+document.getElementById("importBtn").addEventListener("click",()=>document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text());const incoming=data.progress||data;if(!incoming||typeof incoming!=="object"||Array.isArray(incoming))throw new Error("Invalid backup");state=incoming;saveState();render();alert("Progress restored.");}
+ catch(err){alert("Could not import this file. Please choose a valid tracker backup.");}
+ e.target.value="";
+});
+document.getElementById("printBtn").addEventListener("click",()=>window.print());
+document.getElementById("resetBtn").addEventListener("click",()=>{
+ if(confirm("Reset all checked tasks on this browser? Export a backup first if you want to keep your progress.")){state={};saveState();render();}
+});
+render();
+</script>
+</body>
+</html>
